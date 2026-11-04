@@ -81,21 +81,19 @@ This repository is the **public release, distribution and update channel**. It c
 - Administrator disconnect and revocation controls.
 - Mobile barcode scanning integration with the desktop POS.
 
-## What's new in v1.1.0
+## What's new in v1.2.0
 
-Version **1.1.0** expands account management and introduces a more complete network-configuration workspace.
+Version **1.2.0** strengthens day-to-day store operations with improved cash accountability, purchasing accuracy and multilingual usability.
 
-- **Password management:** account password-management and recovery improvements.
-- **Network settings redesign:** clearer card-based Network & Connectivity settings.
-- **LAN Gateway configuration:** dedicated gateway settings and private IPv4 configuration.
-- **WAN diagnostics:** optional Internet reachability checks and connection diagnostics.
-- **POS network modes:** configuration for Single Device or Multiple Devices (LAN), with Server and Client roles.
-- **LAN connection settings:** discovery preferences, manual server address configuration and a dedicated POS port.
-- **Mobile device administration:** improved visibility and controls for trusted mobile scanner devices.
+- **Integrated cash register:** open and close cash sessions, record cash movements and expenses, and track cash adjustments associated with sales and refunds.
+- **Purchase receiving:** receive purchase orders into stock, create batch records with batch and expiry details, update stock quantities and inventory history, and prevent duplicate receipt operations.
+- **Invoice language control:** configure Arabic, French or English for invoice documents independently of the application interface language.
+- **Arabic usability:** expanded interface translation coverage and right-to-left refinements across POS, inventory and cash-register workflows.
+- **Workflow refinements:** improvements across sales, inventory, customer and supplier workflows, reporting and shared interface components.
 
-### LAN status in v1.1.0
+### LAN status
 
-This release provides the **configuration foundation** for LAN operation. Full multi-terminal runtime communication, shared POS business operations and offline transaction queuing are not included yet. Single Device mode remains the supported operating mode for normal POS use.
+Network configuration introduced in v1.1.0 remains a configuration foundation. Full multi-terminal runtime communication, shared POS business operations and offline transaction queuing are not included in v1.2.0. Single Device mode remains the supported operating mode for normal POS use.
 
 Do not use the LAN Server or Client selections as an active shared-database environment until a future release explicitly announces that functionality.
 
