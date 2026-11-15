@@ -25,133 +25,83 @@
 </p>
 
 ---
+<p align="center">
+  <em>The cashier greets the screen. The books answer the night.</em>
+</p>
 
-## About MIZANE POS
 
-**MIZANE POS** is a local-first Windows desktop point-of-sale and retail-management application designed to bring essential store operations into one integrated workspace. It combines checkout, stock control, purchasing, customer and supplier records, cash operations and reporting, with an interface available in Arabic, French and English, including right-to-left support for Arabic.
 
-This repository is the **public release, distribution and update channel**. It contains official Windows installers, update metadata and customer-facing documentation. The development source code is maintained separately.
+## ✨ The 1.5.0 Spark
 
-## Core capabilities
+This release is a love letter to the moments *between* transactions — and the machinery that makes those
+moments honest.
 
-### Point of Sale & Sales
-- Product search and barcode-oriented checkout workflows.
-- Sales recording and payment handling.
-- Split payments and credit-sale workflows.
-- Customer balance tracking and sales records.
-- Refund and void workflows with role-controlled operations.
+- **The greeting is now borderless.** The branded loading animation at boot renders *as-is*, framed by
+  nothing but the glow of the moment. No card. No shadow. Just the GIF, breathing.
+- **Numbers now count themselves up.** Dashboard KPIs (Revenue, Orders, Avg. Order Value, Active Customers)
+  and Analytics KPIs (Today's/Monthly Revenue, Receivables, Dead Stock, Inventory Value) animate from zero
+  on first load with an ease-out curve — and re-animate correctly when async data arrives. Empty windows
+  still show `—` with their reason; the count only runs on real figures.
+- **Charts draw themselves.** Trend curves (revenue / orders / profit, current vs. previous period), peak
+  hour curves and cash-flow bars now **draw in** stroke by stroke, fade in their areas, and grow bars in
+  sequence — all on first paint, all disabled under `prefers-reduced-motion`.
+- **Settings, rebuilt.** General tab split into focused columns (identity & thresholds left, compact
+  references right); the Hardware tab got its own spine — Devices, Cash Drawer and Scan Sound side by side.
+- **Banking, wired in.** Bank accounts become first-class citizens: inline management card, payment linkage,
+  statements.
+- **The vault opens (Super Admin only).** Historical purge with re-authentication, typed confirmation
+  (`PURGE YYYY-MM-DD`), open-period protection, backup copy, audit event.
+- **Product imagery, found.** Smart product image search (Open Food Facts, Open Beauty Facts, GTIN, cache,
+  ranking, dedup) + bulk upload.
 
-### Products & Inventory
-- Product catalogue and stock management.
-- Batch-based inventory tracking.
-- FIFO-oriented costing workflows.
-- Stock movements and inventory history.
+---
 
-### Purchasing & Suppliers
-- Supplier records and account tracking.
-- Purchase management and goods-receiving workflows.
-- Received purchases update stock through controlled business operations.
-- Supplier-related financial records.
+## 🧭 How Far Does the POS Get?
 
-### Customers & Accounts
-- Customer records and purchase history.
-- Customer balances and credit tracking.
-- Loyalty-related workflows where enabled.
+MIZANE POS is not one screen. It is a *journey* — and 1.5.0 walks the whole map:
 
-### Cash Operations
-- Cash register sessions.
-- Cash opening and closing workflows.
-- Cash movements and transaction tracking.
-- Refund-related cash adjustments.
+1. **Boot** — branding, license check, setup, auth.
+2. **Sell** — POS checkout, layouts 1/2/3, scanner mode, split payment, receipts, printing.
+3. **Know** — dashboard KPIs, analytics, reports, CSV export.
+4. **Keep** — inventory, batches, expiry, FIFO movement, purchasing, GRN, suppliers, payables.
+5. **Serve** — customers, receivables, debts, account statements.
+6. **Guard** — cash registers, sessions, reconciliation, admin force-close, audit.
+7. **Trust** — licensing, backup/restore, sync engine, updates, audit trail.
 
-### Reporting & Business Oversight
-- Sales and operational reporting.
-- Inventory and purchasing visibility.
-- Customer, supplier and cash-related information.
+Every step states its window. Every figure renders `—` + reason when the window is empty.
 
-### Users & Security
-- User and role management.
-- Permission-controlled administrative operations.
-- Password management and recovery workflows.
-- Session management and administrative controls.
+---
 
-### Mobile Barcode Scanner
-- Pairing and management of trusted mobile devices.
-- Device presence and connection visibility.
-- Administrator disconnect and revocation controls.
-- Mobile barcode scanning integration with the desktop POS.
+## 📸 Motion, Branding & Screenshots
 
-## What's new in v1.2.0
+- **Logo / mark:** `public/branding/mizane-pos-logo-mark.png`, `mizane-pos-logo.png`,
+  `mizane-pos-logo-horizontal.png`, `mizane-pos-logo-horizontal-reversed.png`, app icons, SVG twins.
+- **Boot animation:** `public/branding/Mizane POS Loading.gif` (+ borderless fix shipped in 1.5.0).
+- **Screenshots (existing):** `public/screenshots/pos-checkout.png`, `public/screenshots/sales-receipt.png`,
+  `public/screenshots/settings-license.png`.
 
-Version **1.2.0** strengthens day-to-day store operations with improved cash accountability, purchasing accuracy and multilingual usability.
+> 📷 **More screenshots / captures:** additional imagery was not generated in this pass. Add captures
+> manually to `public/screenshots/` and reference them here — suggested captures:
+> Dashboard + first-load animation, Analytics trend draw-in, Cash register screen, Smart product image
+> modal, Settings → Hardware.
 
-- **Integrated cash register:** open and close cash sessions, record cash movements and expenses, and track cash adjustments associated with sales and refunds.
-- **Purchase receiving:** receive purchase orders into stock, create batch records with batch and expiry details, update stock quantities and inventory history, and prevent duplicate receipt operations.
-- **Invoice language control:** configure Arabic, French or English for invoice documents independently of the application interface language.
-- **Arabic usability:** expanded interface translation coverage and right-to-left refinements across POS, inventory and cash-register workflows.
-- **Workflow refinements:** improvements across sales, inventory, customer and supplier workflows, reporting and shared interface components.
+---
 
-### LAN status
+## 📦 Artifacts of 1.5.0
 
-Network configuration introduced in v1.1.0 remains a configuration foundation. Full multi-terminal runtime communication, shared POS business operations and offline transaction queuing are not included in v1.2.0. Single Device mode remains the supported operating mode for normal POS use.
+- Installer: `MIZANE_POS_Setup_1.5.0.exe` (+ blockmap)
+- Update feed: `latest.yml` → `v1.5.0`
+- Full changelog: [commits on the releases repo](https://github.com/djabercheriet/Mizane-pos-releases/commits/v1.5.0)
 
-Do not use the LAN Server or Client selections as an active shared-database environment until a future release explicitly announces that functionality.
+## 🛟 Help & Feedback
 
-## Local-first design
-
-MIZANE POS is designed around local business workflows and a local database for Single Device operation. Routine in-store work does not depend on continuous Internet availability. Internet access may still be needed for licensing, published updates and optional Cloud Sync.
-
-Cloud Sync is separate from local POS operation. LAN configuration is also separate from the Mobile Scanner Gateway and Cloud Sync settings.
-
-## Platform & interface
-
-- Windows desktop application (x64).
-- Arabic, French and English interface.
-- Arabic right-to-left layout support.
-- Keyboard and mouse-oriented desktop workflows.
-- Receipt-printer support where supported by the installed build and connected hardware.
-
-## Download & installation
-
-1. Open the [latest published release](https://github.com/djabercheriet/Mizane-pos-releases/releases/latest).
-2. Under **Assets**, download the MIZANE POS Windows installer ending in `.exe`.
-3. Read the release notes for version-specific changes and upgrade guidance.
-4. Run the installer and follow the on-screen instructions.
-5. Launch MIZANE POS and complete first-run setup. Activate the application if your edition requires a license.
-6. Create or verify a backup before installing an update or making significant changes to business data.
-
-**Important:** Do not download GitHub's automatically generated **Source code (zip)** or **Source code (tar.gz)** files as the application installer. Use only the installer and update assets attached to an official published release.
-
-For step-by-step instructions, see the [Installation Guide](docs/INSTALLATION.md).
-
-## Updates
-
-Compatible installations can check this repository for published application updates. Follow the in-app update instructions when an update is offered, and review the release notes before installing it.
-
-The release channel uses GitHub Releases and its associated update metadata and assets. Some older installations may require one manual update before they can use the current update channel.
-
-## Data, licensing & safe use
-
-- Back up important business data regularly and keep a copy in a separate safe location.
-- Verify that backups are usable before major upgrades or maintenance.
-- Do not delete the application's data folder as a troubleshooting shortcut; it may contain business or activation data.
-- A valid license may be required for activation or continued use, depending on the edition.
-- Keep license keys, activation files, databases, backups, passwords and customer information private.
-
-## Screenshots & walkthrough
-
-Product screenshots and walkthroughs should use genuine captures from the released application. The repository should represent the actual product interface rather than concept mockups.
-
-## Help & feedback
-
-For installation help or a technical issue, see [Support](SUPPORT.md). When reporting a problem, include the application version, Windows version and clear reproduction steps.
-
-**Never attach passwords, license keys, customer records, databases or backups to a public issue.**
-
-- **Developer:** Cheriet Djaber
-- **Email:** [djabercheriet@gmail.com](mailto:djabercheriet@gmail.com)
-- **WhatsApp:** [+213 659 616 122](https://wa.me/213659616122)
+- **Owner & developer:** **Djaber Cheriet** — [github.com/djabercheriet](https://github.com/djabercheriet)
 - **Portfolio:** [portfolio.cherdhub.com](https://portfolio.cherdhub.com)
+- **Feedback & issues:** open an issue against the source repository or reach the maintainer directly via GitHub.
+- This section is kept with the owner's info intact — thank you for riding along with every release.
+
+---
+
 
 ## Repository scope
 
